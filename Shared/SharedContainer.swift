@@ -1,0 +1,53 @@
+import Foundation
+
+/// Storage shared by the app and its widgets.
+enum SharedContainer {
+    static let groupID = "group.dev.minimalhome.j4cda"
+
+    static let defaults: UserDefaults = UserDefaults(suiteName: groupID) ?? .standard
+
+    /// The App Group folder; falls back to a private folder when the group is
+    /// unavailable (unit tests, or a signing setup without App Groups).
+    static let directory: URL = {
+        if let url = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: groupID) {
+            return url
+        }
+        let fallback = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        try? FileManager.default.createDirectory(at: fallback, withIntermediateDirectories: true)
+        return fallback
+    }()
+
+    static var isShared: Bool {
+        FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: groupID) != nil
+    }
+}
+
+/// How tapping an app name on the widget reaches the other app.
+enum LaunchMode: String, CaseIterable, Codable {
+    /// A button that asks iOS to open the link (iOS 18 and later).
+    case intent
+    /// A plain link straight to the other app.
+    case direct
+    /// Through Minimal Home, which then opens the other app. Always works.
+    case relay
+
+    var label: String {
+        switch self {
+        case .intent: "Directly (button)"
+        case .direct: "Directly (link)"
+        case .relay: "Through Minimal Home"
+        }
+    }
+}
+
+enum Settings {
+    static var theme: ThemeChoice {
+        get { SharedContainer.defaults.string(forKey: "theme").flatMap(ThemeChoice.init) ?? .system }
+        set { SharedContainer.defaults.set(newValue.rawValue, forKey: "theme") }
+    }
+
+    static var launchMode: LaunchMode {
+        get { SharedContainer.defaults.string(forKey: "launchMode").flatMap(LaunchMode.init) ?? .relay }
+        set { SharedContainer.defaults.set(newValue.rawValue, forKey: "launchMode") }
+    }
+}

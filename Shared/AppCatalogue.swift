@@ -1,0 +1,46 @@
+import Foundation
+
+/// Well-known apps and the links that open them. Anything missing can be
+/// added in the app as a custom entry.
+enum AppCatalogue {
+    static let all: [(name: String, url: String)] = [
+        ("App Store", "itms-apps://"),
+        ("Books", "ibooks://"),
+        ("Calendar", "calshow://"),
+        ("Camera", "camera://"),
+        ("Clock", "clock-alarm://"),
+        ("FaceTime", "facetime://"),
+        ("Files", "shareddocuments://"),
+        ("Find My", "findmy://"),
+        ("Mail", "message://"),
+        ("Maps", "maps://"),
+        ("Messages", "sms://"),
+        ("Music", "music://"),
+        ("Notes", "mobilenotes://"),
+        ("Phone", "mobilephone://"),
+        ("Photos", "photos-redirect://"),
+        ("Podcasts", "podcasts://"),
+        ("Reminders", "x-apple-reminderkit://"),
+        ("Safari", "x-web-search://"),
+        ("Settings", "App-prefs://"),
+        ("Shortcuts", "shortcuts://"),
+        ("Wallet", "shoebox://"),
+        ("Weather", "weather://"),
+        ("ChatGPT", "chatgpt://"),
+        ("Chrome", "googlechrome://"),
+        ("Claude", "claude://"),
+        ("Discord", "discord://"),
+        ("Gmail", "googlegmail://"),
+        ("Google Maps", "comgooglemaps://"),
+        ("Instagram", "instagram://"),
+        ("Notion", "notion://"),
+        ("Obsidian", "obsidian://"),
+        ("Signal", "sgnl://"),
+        ("Slack", "slack://"),
+        ("Spotify", "spotify://"),
+        ("Telegram", "tg://"),
+        ("Uber", "uber://"),
+        ("WhatsApp", "whatsapp://"),
+        ("YouTube", "youtube://"),
+    ]
+}
