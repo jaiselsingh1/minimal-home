@@ -56,6 +56,19 @@ A free Apple ID signs apps for seven days. When the app stops opening, plug
 the phone in and press **Run** in Xcode again. Your apps, vault connection and
 widgets stay as they are.
 
+To skip opening Xcode, `renew.sh` rebuilds and reinstalls the app from the
+command line. Create a file named `.renew.env` next to it with your team ID
+(Xcode › Settings › Accounts) and your phone's ID (`xcrun devicectl list devices`):
+
+```
+TEAM_ID=XXXXXXXXXX
+DEVICE_ID=00000000-0000000000000000
+```
+
+Then run `./renew.sh` with the phone unlocked and plugged in or nearby. You can
+have your Mac run it daily with `launchd` or `cron` so the signing renews on
+its own.
+
 ## Adding an app that is not in the list
 
 Apps > Add app > **Another app**. Give it a name and a link:
