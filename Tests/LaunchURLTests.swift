@@ -25,13 +25,6 @@ final class LaunchURLTests: XCTestCase {
         XCTAssertEqual(LaunchURL.obsidianNote(vault: "My Vault", path: "To-do.md").absoluteString,
                        "obsidian://open?vault=My%20Vault&file=To-do.md")
     }
-
-    func testTickURLRoundTrip() {
-        let url = LaunchURL.tick(line: 3, text: "a & b = c")
-        let parsed = LaunchURL.tick(from: url)
-        XCTAssertEqual(parsed?.line, 3)
-        XCTAssertEqual(parsed?.text, "a & b = c")
-    }
 }
 
 final class ThemeTests: XCTestCase {

@@ -89,7 +89,7 @@ struct SetupScreen: View {
             }
             Hairline().padding(.vertical, 28)
             SectionLabel("Good to know")
-            Explanation("The to-do widget checks your note about every 15 minutes and whenever you open this app. A to-do added on another device can take a little while to show up.")
+            Explanation("The to-do widget updates when you tick or add something and whenever you open this app, and otherwise checks your note now and then. A to-do added on another device can take a while to show up.")
         }
         .navigationTitle("Setup")
         .navigationBarTitleDisplayMode(.inline)

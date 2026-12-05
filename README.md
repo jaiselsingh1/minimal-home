@@ -4,6 +4,11 @@ A quiet, text-only iPhone home screen: the date and time, a short list of app
 names, and a to-do box that reads and writes one note in your Obsidian vault.
 For personal use, installed from Xcode with a free Apple ID.
 
+<img src="docs/screenshots/home-dark.png" width="260" alt="Dark home screen"> <img src="docs/screenshots/home-light.png" width="260" alt="Light home screen">
+
+(Simulator, on the default wallpaper. With the wallpaper the app saves for you,
+the page behind the widgets is one flat colour.)
+
 ## What you get
 
 - **Home widget (large):** date, time, and up to six app names. Tap a name to
@@ -49,7 +54,7 @@ widgets stay as they are.
 
 ## Adding an app that is not in the list
 
-Apps > Add app > **Custom**. Give it a name and a link:
+Apps > Add app > **Another app**. Give it a name and a link:
 
 - An app's own link, such as `spotify://` or `obsidian://`.
 - Or a Shortcut: make a shortcut in the Shortcuts app that opens the app, then
@@ -61,8 +66,9 @@ chosen by hand.
 
 ## If something does not work
 
-- **Tapping an app name does nothing.** Apps > *How apps open* and try another
-  option. "Through Minimal Home" always works but shows this app for a moment.
+- **Tapping an app name does nothing.** In Apps, tap the name to check its
+  link opens. If it does, choose "Through Minimal Home" under *When you tap an
+  app name on the widget*: it always works but shows this app for a moment.
 - **Ticking a to-do does not stick.** Open Minimal Home once; queued ticks are
   written to the note then. If the To-do screen says the vault needs
   reconnecting, choose the folder again.
@@ -72,8 +78,8 @@ chosen by hand.
 - **Widgets look greyer than the wallpaper.** Recent iOS versions add a sheen
   to widget backgrounds. Long-press the home screen > Edit > Customize and try
   **Clear**, and choose **Large** icons to hide the labels under widgets.
-- **The to-do box is a little behind.** Widgets refresh about every 15
-  minutes, and at once when you tick, add, or open the app.
+- **The to-do box is a little behind.** It updates at once when you tick, add,
+  or open the app, and otherwise only now and then (iOS decides how often).
 
 ## Limits
 
@@ -81,6 +87,8 @@ chosen by hand.
   inside a widget. This is two widgets on an otherwise empty page.
 - Only top-level `- [ ]` items are shown; indented sub-items stay in the note
   untouched.
+- Ticking or adding rewrites the note file, which can reset its "created"
+  date. Sorting by modified date is unaffected.
 - Checked so far only in the iOS simulator. Not yet confirmed on a real phone
   with a free Apple ID: shared data between app and widgets (App Groups),
   writing to a real Obsidian vault folder, and opening apps straight from the

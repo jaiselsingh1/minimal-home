@@ -29,17 +29,6 @@ enum LaunchURL {
         URL(string: "obsidian://open?vault=\(encode(vault))&file=\(encode(path))")!
     }
 
-    static func tick(line: Int, text: String) -> URL {
-        URL(string: "minimalhome://tick?line=\(line)&text=\(encode(text))")!
-    }
-
-    static func tick(from url: URL) -> (line: Int, text: String)? {
-        guard url.scheme == scheme, url.host == "tick" else { return nil }
-        let items = query(url)
-        guard let text = items["text"], !text.isEmpty else { return nil }
-        return (items["line"].flatMap(Int.init) ?? -1, text)
-    }
-
     private static func query(_ url: URL) -> [String: String] {
         let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
         return Dictionary(items.compactMap { item in item.value.map { (item.name, $0) } }, uniquingKeysWith: { first, _ in first })

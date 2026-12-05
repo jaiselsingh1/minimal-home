@@ -65,7 +65,8 @@ struct TodoWidgetView: View {
             Spacer(minLength: 0)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .widgetURL(entry.noteLink.map { LaunchURL.relay(for: $0) })
+        // With a problem showing, a tap opens Minimal Home so it can be fixed.
+        .widgetURL(entry.snapshot.problem == nil ? entry.noteLink.map { LaunchURL.relay(for: $0) } : nil)
         .themedWidgetBackground(palette)
     }
 
@@ -76,7 +77,7 @@ struct TodoWidgetView: View {
                 .foregroundStyle(palette.muted)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
-            if let link = entry.noteLink {
+            if let link = entry.noteLink, entry.snapshot.problem == nil {
                 OpenLink(link: link, mode: entry.mode) { title }
             } else {
                 title

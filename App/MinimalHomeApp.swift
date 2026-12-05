@@ -19,10 +19,8 @@ struct MinimalHomeApp: App {
             }
         }
         .backgroundTask(.appRefresh(AppModel.refreshTaskID)) {
-            await MainActor.run {
-                model.refreshTodos()
-                model.scheduleBackgroundRefresh()
-            }
+            await model.refresh()
+            await model.scheduleBackgroundRefresh()
         }
     }
 }
@@ -52,6 +50,10 @@ struct RootView: View {
                     .font(Theme.small)
                     .foregroundStyle(palette.muted)
                     .padding(.top, 4)
+                if !SharedContainer.isShared {
+                    Explanation("The widgets can't see what you set up here. In Xcode, give both targets the same team, check that the App Group is listed under Signing & Capabilities, then run again.")
+                        .padding(.top, 14)
+                }
                 Hairline().padding(.vertical, 28)
                 SectionLabel("Settings")
                 row("Apps", detail: appsDetail, route: .apps)

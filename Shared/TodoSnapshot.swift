@@ -6,6 +6,18 @@ struct TodoSnapshot: Codable {
     static let widgetLimit = 4
     static let reconnectMessage = "Open app to reconnect vault"
     static let connectMessage = "Open app to choose your vault"
+    static let downloadMessage = "Note isn't downloaded yet"
+
+    /// What to show when the note could not be reached. The widget keeps
+    /// quiet about access problems: it may simply not be allowed to open the
+    /// vault itself, and the app will say so if something is really wrong.
+    static func problem(for error: Error, inApp: Bool) -> String? {
+        switch error as? VaultError {
+        case .notConnected: connectMessage
+        case .notDownloaded: inApp ? downloadMessage : nil
+        default: inApp ? reconnectMessage : nil
+        }
+    }
 
     /// Unchecked items, in note order.
     var items: [TodoItem] = []
@@ -26,8 +38,8 @@ struct TodoSnapshot: Codable {
     }
 
     /// Re-reads the note and saves the result. When the note cannot be read
-    /// the old items are kept. `reportAccessProblems` is false in the widget,
-    /// which may simply not be allowed to open the vault itself.
+    /// the old items are kept, and nothing is saved unless there is a problem
+    /// to report. `reportAccessProblems` is false in the widget.
     @discardableResult
     static func refresh(reportAccessProblems: Bool = true) -> TodoSnapshot {
         var snapshot = load()
@@ -41,7 +53,8 @@ struct TodoSnapshot: Codable {
             snapshot.items = []
             snapshot.problem = connectMessage
         } catch {
-            if reportAccessProblems { snapshot.problem = reconnectMessage }
+            guard let problem = problem(for: error, inApp: reportAccessProblems) else { return snapshot }
+            snapshot.problem = problem
         }
         snapshot.save()
         return snapshot
@@ -69,6 +82,24 @@ enum PendingTicks {
         get { SharedContainer.defaults.stringArray(forKey: key) ?? [] }
         set { SharedContainer.defaults.set(newValue, forKey: key) }
     }
+
+    /// The note with each queued item ticked once, or nil when that changes nothing.
+    static func apply(_ pending: [String], to note: String) -> String? {
+        var updated = note
+        for text in pending {
+            updated = TodoParser.tick(updated, line: -1, text: text) ?? updated
+        }
+        return updated == note ? nil : updated
+    }
+
+    /// The queue without the entries just applied, keeping any added meanwhile.
+    static func removing(_ applied: [String], from queue: [String]) -> [String] {
+        var remaining = queue
+        for text in applied {
+            if let index = remaining.firstIndex(of: text) { remaining.remove(at: index) }
+        }
+        return remaining
+    }
 }
 
 enum TodoActions {
@@ -76,10 +107,7 @@ enum TodoActions {
     /// cannot be written from the current process.
     static func tick(line: Int, text: String) {
         do {
-            let note = try VaultAccess.readNote()
-            if let updated = TodoParser.tick(note, line: line, text: text) {
-                try VaultAccess.writeNote(updated)
-            }
+            try VaultAccess.updateNote { TodoParser.tick($0, line: line, text: text) }
             TodoSnapshot.refresh()
         } catch {
             PendingTicks.all.append(text)
@@ -87,26 +115,28 @@ enum TodoActions {
             if let index = snapshot.items.firstIndex(where: { $0.text == text }) {
                 snapshot.items.remove(at: index)
             }
+            // In the app a failed write is a real problem worth showing; the
+            // widget's own process may just not be allowed into the vault.
+            if let problem = TodoSnapshot.problem(for: error, inApp: !SharedContainer.isExtension) {
+                snapshot.problem = problem
+            }
             snapshot.save()
         }
         WidgetCenter.shared.reloadAllTimelines()
     }
 
-    /// Writes any queued ticks. Returns without changes when the vault is unreachable.
+    /// Writes any queued ticks. Leaves the queue alone when the vault is unreachable.
     static func applyPending() {
         let pending = PendingTicks.all
-        guard !pending.isEmpty, var note = try? VaultAccess.readNote() else { return }
-        for text in pending {
-            note = TodoParser.tick(note, line: -1, text: text) ?? note
-        }
-        guard (try? VaultAccess.writeNote(note)) != nil else { return }
-        PendingTicks.all = []
+        guard !pending.isEmpty else { return }
+        do {
+            try VaultAccess.updateNote { PendingTicks.apply(pending, to: $0) }
+            PendingTicks.all = PendingTicks.removing(pending, from: PendingTicks.all)
+        } catch {}
     }
 
     static func add(_ text: String) throws {
-        let note = try VaultAccess.readNote()
-        let updated = TodoParser.append(note, text: text)
-        if updated != note { try VaultAccess.writeNote(updated) }
+        try VaultAccess.updateNote { TodoParser.append($0, text: text) }
         TodoSnapshot.refresh()
         WidgetCenter.shared.reloadAllTimelines()
     }

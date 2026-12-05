@@ -49,7 +49,7 @@ struct HomeWidgetView: View {
             Text(entry.date, format: .dateTime.weekday(.abbreviated).day().month(.abbreviated))
                 .font(Theme.small)
                 .foregroundStyle(palette.muted)
-            Text(entry.date, style: .time)
+            Text(entry.date, format: .dateTime.hour(.defaultDigits(amPM: .omitted)).minute())
                 .font(Theme.time)
                 .monospacedDigit()
                 .foregroundStyle(palette.text)

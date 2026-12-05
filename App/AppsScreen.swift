@@ -26,6 +26,8 @@ struct AppsScreen: View {
                             .truncationMode(.middle)
                             .frame(maxWidth: 150, alignment: .trailing)
                     }
+                    .contentShape(Rectangle())
+                    .onTapGesture { model.test(app) }
                     .plainRow(palette)
                 }
                 .onMove { from, to in
@@ -52,16 +54,20 @@ struct AppsScreen: View {
             }
             Section {
                 VStack(alignment: .leading, spacing: 0) {
-                    SectionLabel("When you tap an app name")
-                    ForEach(LaunchMode.allCases, id: \.self) { mode in
-                        ChoiceRow(title: mode.label, selected: model.launchMode == mode) {
-                            model.launchMode = mode
+                    Explanation("Tap a name here to check that it opens.")
+                    // Opening directly needs iOS 18; earlier versions always go through this app.
+                    if #available(iOS 18.0, *) {
+                        SectionLabel("When you tap an app name on the widget").padding(.top, 28)
+                        ForEach(LaunchMode.allCases, id: \.self) { mode in
+                            ChoiceRow(title: mode.label, selected: model.launchMode == mode) {
+                                model.launchMode = mode
+                            }
                         }
+                        Explanation("“Directly” opens the app straight away. If tapping a name on the widget does nothing, choose “Through Minimal Home”: it always works, and tells you when an app can't be opened, but shows this app for a moment first.")
+                            .padding(.top, 8)
                     }
-                    Explanation("The direct options open the app straight away. If tapping a name on the widget does nothing on your phone, choose “Through Minimal Home”: it always works, but shows this app for a moment first.")
-                        .padding(.top, 8)
                 }
-                .padding(.top, 24)
+                .padding(.top, 16)
                 .plainRow(palette)
                 .listRowSeparator(.hidden)
             }

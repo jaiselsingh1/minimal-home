@@ -13,6 +13,7 @@
 		215F06E7BCA3DF785C11B7BC /* TodoParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D9227A7FB2B0EC5891E5AE6 /* TodoParserTests.swift */; };
 		21C63E86DF6AC9F8BAF9A9AF /* LaunchURL.swift in Sources */ = {isa = PBXBuildFile; fileRef = F43BB14B58CB5C7333118EE1 /* LaunchURL.swift */; };
 		239BFA7AA735E8C5AB18DD94 /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9200A9CB23E9DCE9D9FE124 /* Intents.swift */; };
+		262076C2A53ACA1F8429910D /* NoteFileTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0427F0D1B0CA653AD07CD13 /* NoteFileTests.swift */; };
 		2CA7C2C1AFB689362584DFCB /* ClockTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 043B9AEDC6CCAB84784B1EA9 /* ClockTimeline.swift */; };
 		30F9BE5F3584D2DAB75B3E7E /* TodoParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A28C42EEF73AA6F50D9DF20 /* TodoParser.swift */; };
 		3526FD26635DEA29E356A4D2 /* VaultAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0363492579E67B4523455A14 /* VaultAccess.swift */; };
@@ -23,7 +24,9 @@
 		4222430C9CCE999E6C1CAD53 /* TodoSettingsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30FD49B6FA2320E27BB25A9A /* TodoSettingsScreen.swift */; };
 		4B8032493B88EF891F9B924C /* TodoParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A28C42EEF73AA6F50D9DF20 /* TodoParser.swift */; };
 		51DE89A02BF29D73DF688485 /* TodoSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 492FF1F2CA024F2A6395512B /* TodoSnapshot.swift */; };
+		532170ADC040C8B479C772C3 /* NoteFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B54F0624E21BB3B719B21EC /* NoteFile.swift */; };
 		53B9C7A7B153A40017279E1E /* AppEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 521AAD1D75615AC6A43C1CE4 /* AppEntry.swift */; };
+		560F613697F45023F8401441 /* NoteFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B54F0624E21BB3B719B21EC /* NoteFile.swift */; };
 		585CB9DBE244D800EEB40774 /* SharedContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7463888A859303930D53D49D /* SharedContainer.swift */; };
 		59D9EEB37ABE61D67AEDAE57 /* TodoWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04CC407EF15A53B2A0EC4379 /* TodoWidget.swift */; };
 		5C1426C9DC562F8F804575A0 /* WidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 982BC54E80AF4023A37A8205 /* WidgetsBundle.swift */; };
@@ -45,6 +48,7 @@
 		B7C0F54B7EC986218A25D536 /* TodoSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 492FF1F2CA024F2A6395512B /* TodoSnapshot.swift */; };
 		B8D8DD927D3B7C36DDAEFBF4 /* LaunchURL.swift in Sources */ = {isa = PBXBuildFile; fileRef = F43BB14B58CB5C7333118EE1 /* LaunchURL.swift */; };
 		BD3C53B3D82331ED2F7DA62B /* MinimalHomeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80B819B2E2572738965D8489 /* MinimalHomeApp.swift */; };
+		D0D6BBC99BA3F63AE235263C /* NoteFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B54F0624E21BB3B719B21EC /* NoteFile.swift */; };
 		D86E6073310BECC07736B424 /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9200A9CB23E9DCE9D9FE124 /* Intents.swift */; };
 		E29750B91467D804FB6A64DF /* AppListStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E130EA706E92764DA25809F /* AppListStoreTests.swift */; };
 		E33DA1535EC773C6A457CCBE /* LaunchURLTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EEEFAD7B1910023E4B2F2F7 /* LaunchURLTests.swift */; };
@@ -102,6 +106,7 @@
 		652F2FE2A05455D3F925573E /* AppearanceScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceScreen.swift; sourceTree = "<group>"; };
 		6E8F84C84FE09A496E6DBCC2 /* MinimalHomeWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = MinimalHomeWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		7463888A859303930D53D49D /* SharedContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedContainer.swift; sourceTree = "<group>"; };
+		7B54F0624E21BB3B719B21EC /* NoteFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteFile.swift; sourceTree = "<group>"; };
 		80B819B2E2572738965D8489 /* MinimalHomeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MinimalHomeApp.swift; sourceTree = "<group>"; };
 		8310A5C86372725B44284592 /* MinimalHome.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MinimalHome.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8D9227A7FB2B0EC5891E5AE6 /* TodoParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoParserTests.swift; sourceTree = "<group>"; };
@@ -111,6 +116,7 @@
 		9A28C42EEF73AA6F50D9DF20 /* TodoParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoParser.swift; sourceTree = "<group>"; };
 		9FF25E93FDD1164ABF00966A /* HomeWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeWidget.swift; sourceTree = "<group>"; };
 		A6A115622539CF7CFB541308 /* MinimalHomeWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MinimalHomeWidgets.entitlements; sourceTree = "<group>"; };
+		C0427F0D1B0CA653AD07CD13 /* NoteFileTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteFileTests.swift; sourceTree = "<group>"; };
 		C9200A9CB23E9DCE9D9FE124 /* Intents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents.swift; sourceTree = "<group>"; };
 		F43BB14B58CB5C7333118EE1 /* LaunchURL.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchURL.swift; sourceTree = "<group>"; };
 		F4691811C9BA8EEA01049750 /* AppsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppsScreen.swift; sourceTree = "<group>"; };
@@ -123,6 +129,7 @@
 				4E130EA706E92764DA25809F /* AppListStoreTests.swift */,
 				8E1DE1333B103C412D6904D5 /* ClockTimelineTests.swift */,
 				0EEEFAD7B1910023E4B2F2F7 /* LaunchURLTests.swift */,
+				C0427F0D1B0CA653AD07CD13 /* NoteFileTests.swift */,
 				8D9227A7FB2B0EC5891E5AE6 /* TodoParserTests.swift */,
 			);
 			path = Tests;
@@ -177,6 +184,7 @@
 				043B9AEDC6CCAB84784B1EA9 /* ClockTimeline.swift */,
 				C9200A9CB23E9DCE9D9FE124 /* Intents.swift */,
 				F43BB14B58CB5C7333118EE1 /* LaunchURL.swift */,
+				7B54F0624E21BB3B719B21EC /* NoteFile.swift */,
 				7463888A859303930D53D49D /* SharedContainer.swift */,
 				3C9F16848983C206553D52DD /* Theme.swift */,
 				9A28C42EEF73AA6F50D9DF20 /* TodoParser.swift */,
@@ -320,6 +328,7 @@
 				239BFA7AA735E8C5AB18DD94 /* Intents.swift in Sources */,
 				B8D8DD927D3B7C36DDAEFBF4 /* LaunchURL.swift in Sources */,
 				BD3C53B3D82331ED2F7DA62B /* MinimalHomeApp.swift in Sources */,
+				532170ADC040C8B479C772C3 /* NoteFile.swift in Sources */,
 				A21B5B751947D132D62F5C6E /* SharedContainer.swift in Sources */,
 				E5CFA368B04BAE86BB0AA6D3 /* Styles.swift in Sources */,
 				F79FF3A2D6CA865340FAA665 /* Theme.swift in Sources */,
@@ -340,6 +349,7 @@
 				AA46224EBB7251C092BBC23A /* HomeWidget.swift in Sources */,
 				D86E6073310BECC07736B424 /* Intents.swift in Sources */,
 				21C63E86DF6AC9F8BAF9A9AF /* LaunchURL.swift in Sources */,
+				D0D6BBC99BA3F63AE235263C /* NoteFile.swift in Sources */,
 				61C656C15D8AD24BA48C1BB4 /* OpenLink.swift in Sources */,
 				585CB9DBE244D800EEB40774 /* SharedContainer.swift in Sources */,
 				6FB4EEAF206489C0C3709BB1 /* Theme.swift in Sources */,
@@ -363,6 +373,8 @@
 				5F5FEF821E9D9FFD9469126C /* Intents.swift in Sources */,
 				36B0CADE885361F47DE6B858 /* LaunchURL.swift in Sources */,
 				E33DA1535EC773C6A457CCBE /* LaunchURLTests.swift in Sources */,
+				560F613697F45023F8401441 /* NoteFile.swift in Sources */,
+				262076C2A53ACA1F8429910D /* NoteFileTests.swift in Sources */,
 				5D5B57B13E2174ABF62BBF0A /* SharedContainer.swift in Sources */,
 				1F5CE35DF4734DDEF481FED4 /* Theme.swift in Sources */,
 				30F9BE5F3584D2DAB75B3E7E /* TodoParser.swift in Sources */,

@@ -6,6 +6,20 @@ enum Route: String, Hashable {
     case apps, addApp, todo, appearance, setup
 }
 
+/// Does the vault's file work off the main thread, one job at a time, so a
+/// slow or still-downloading note cannot freeze the app.
+actor VaultWorker {
+    func refresh(creatingNote: Bool) -> TodoSnapshot {
+        if creatingNote { try? VaultAccess.createNoteIfMissing() }
+        TodoActions.applyPending()
+        return TodoSnapshot.refresh()
+    }
+
+    func add(_ text: String) throws {
+        try TodoActions.add(text)
+    }
+}
+
 @MainActor
 final class AppModel: ObservableObject {
     static let refreshTaskID = "dev.minimalhome.j4cda.refresh"
@@ -22,6 +36,7 @@ final class AppModel: ObservableObject {
     @Published var path: [Route] = []
 
     private let store = AppListStore()
+    private let worker = VaultWorker()
 
     init() {
         apps = store.load()
@@ -53,9 +68,12 @@ final class AppModel: ObservableObject {
 
     // MARK: To-do
 
-    func refreshTodos() {
-        TodoActions.applyPending()
-        snapshot = TodoSnapshot.refresh()
+    func refreshTodos(creatingNote: Bool = false) {
+        Task { await refresh(creatingNote: creatingNote) }
+    }
+
+    func refresh(creatingNote: Bool = false) async {
+        snapshot = await worker.refresh(creatingNote: creatingNote)
         vaultName = VaultAccess.vaultName
         reloadWidgets()
     }
@@ -63,7 +81,13 @@ final class AppModel: ObservableObject {
     func connect(folder: URL) {
         do {
             try VaultAccess.connect(folder: folder)
-            refreshTodos()
+            vaultName = VaultAccess.vaultName
+            // Nothing is created in a folder that may be the wrong one.
+            let isVault = VaultAccess.looksLikeVault(folder)
+            if !isVault {
+                message = "“\(folder.lastPathComponent)” doesn't look like an Obsidian vault. Pick the folder that holds your notes; it is often one level further in."
+            }
+            refreshTodos(creatingNote: isVault)
         } catch {
             message = "Couldn't open that folder."
         }
@@ -71,27 +95,29 @@ final class AppModel: ObservableObject {
 
     func disconnect() {
         VaultAccess.disconnect()
+        vaultName = nil
         refreshTodos()
     }
 
     func setNotePath(_ path: String) {
         VaultAccess.notePath = path
         notePath = VaultAccess.notePath
-        refreshTodos()
+        refreshTodos(creatingNote: true)
     }
 
-    /// Returns false, with a message set, when the item could not be written.
-    func addTodo(_ text: String) -> Bool {
+    /// Adds a to-do to the note. Returns what went wrong, or nil when it worked.
+    func addTodo(_ text: String) async -> String? {
         do {
-            try TodoActions.add(text)
+            try await worker.add(text)
             snapshot = TodoSnapshot.load()
-            return true
+            return nil
         } catch VaultError.notConnected {
-            message = "Choose your vault first, under To-do."
+            return "Choose your vault first, under To-do."
+        } catch VaultError.notDownloaded {
+            return "Your note isn't downloaded yet. Open it once in Obsidian or Files, then try again."
         } catch {
-            message = "Couldn't write to your note. Reconnect the vault under To-do."
+            return "Couldn't write to your note. Reconnect the vault under To-do."
         }
-        return false
     }
 
     var noteURL: URL? {
@@ -103,22 +129,36 @@ final class AppModel: ObservableObject {
     func handle(_ url: URL) {
         if url == LaunchURL.quickAdd {
             showQuickAdd = true
-        } else if let tick = LaunchURL.tick(from: url) {
-            TodoActions.tick(line: tick.line, text: tick.text)
-            snapshot = TodoSnapshot.load()
         } else if let target = LaunchURL.target(fromRelay: url) {
-            relaying = true
-            UIApplication.shared.open(target, options: [:]) { [weak self] opened in
-                Task { @MainActor in
-                    guard let self else { return }
-                    self.relaying = false
-                    if !opened {
-                        let name = self.apps.first { $0.url == target.absoluteString }?.name ?? target.scheme ?? "that app"
-                        self.message = "Can't open \(name). It may not be installed, or its link may be wrong."
-                    }
+            open(target, coveringScreen: true)
+        }
+    }
+
+    /// Opens an app from the list, to check that its link works.
+    func test(_ app: AppEntry) {
+        guard let url = URL(string: app.url) else {
+            message = Self.cantOpen(app.name)
+            return
+        }
+        open(url, coveringScreen: false)
+    }
+
+    private func open(_ target: URL, coveringScreen: Bool) {
+        relaying = coveringScreen
+        UIApplication.shared.open(target, options: [:]) { [weak self] opened in
+            Task { @MainActor in
+                guard let self else { return }
+                self.relaying = false
+                if !opened {
+                    let name = self.apps.first { $0.url == target.absoluteString }?.name ?? target.scheme ?? "that app"
+                    self.message = Self.cantOpen(name)
                 }
             }
         }
+    }
+
+    private static func cantOpen(_ name: String) -> String {
+        "Can't open \(name). It may not be installed, or its link may be wrong."
     }
 
     // MARK: Background

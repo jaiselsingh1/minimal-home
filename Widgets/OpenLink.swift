@@ -12,8 +12,6 @@ struct OpenLink<Label: View>: View {
         if mode == .intent, #available(iOS 18.0, *) {
             Button(intent: OpenAppIntent(link: link)) { label }
                 .buttonStyle(.plain)
-        } else if mode == .direct, let url = URL(string: link) {
-            Link(destination: url) { label }
         } else {
             Link(destination: LaunchURL.relay(for: link)) { label }
         }

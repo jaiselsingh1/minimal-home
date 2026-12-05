@@ -29,7 +29,7 @@ struct TodoSettingsScreen: View {
                 .font(Theme.body).foregroundStyle(palette.text)
                 .textInputAutocapitalization(.never).autocorrectionDisabled()
                 .submitLabel(.done)
-                .onSubmit { model.setNotePath(pathDraft) }
+                .onSubmit(savePath)
                 .padding(.vertical, 7)
             Hairline()
             Explanation("Path inside the vault. The note is created if it doesn't exist. Every line like “- [ ] buy milk” is a to-do; everything else in the note is left alone.")
@@ -64,9 +64,15 @@ struct TodoSettingsScreen: View {
         .navigationTitle("To-do")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { pathDraft = model.notePath }
+        .onDisappear(perform: savePath)
         .fileImporter(isPresented: $choosingFolder, allowedContentTypes: [.folder]) { result in
             if case .success(let folder) = result { model.connect(folder: folder) }
         }
+    }
+
+    private func savePath() {
+        let draft = pathDraft.trimmingCharacters(in: .whitespaces)
+        if (draft.isEmpty ? VaultAccess.defaultNotePath : draft) != model.notePath { model.setNotePath(draft) }
     }
 }
 
@@ -76,6 +82,8 @@ struct QuickAddScreen: View {
     @Environment(\.palette) private var palette
     @Environment(\.dismiss) private var dismiss
     @State private var text = ""
+    @State private var problem: String?
+    @State private var saving = false
     @FocusState private var focused: Bool
 
     var body: some View {
@@ -94,17 +102,26 @@ struct QuickAddScreen: View {
                 TextAction(title: "Cancel", muted: true) { dismiss() }
             }
             .padding(.top, 10)
+            if let problem {
+                Explanation(problem).padding(.top, 12)
+            }
             Spacer(minLength: 0)
         }
         .padding(24)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(palette.background.ignoresSafeArea())
-        .presentationDetents([.height(190)])
+        .presentationDetents([.height(problem == nil ? 190 : 270)])
         .onAppear { focused = true }
     }
 
     private func save() {
-        guard !text.trimmingCharacters(in: .whitespaces).isEmpty else { return }
-        if model.addTodo(text) { dismiss() } else { dismiss() }
+        guard !text.trimmingCharacters(in: .whitespaces).isEmpty, !saving else { return }
+        saving = true
+        Task {
+            // Keep what was typed when it cannot be saved.
+            problem = await model.addTodo(text)
+            saving = false
+            if problem == nil { dismiss() } else { focused = true }
+        }
     }
 }

@@ -20,23 +20,24 @@ enum SharedContainer {
     static var isShared: Bool {
         FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: groupID) != nil
     }
+
+    /// True in the widget extension, false in the app.
+    static var isExtension: Bool { Bundle.main.bundlePath.hasSuffix(".appex") }
 }
 
 /// How tapping an app name on the widget reaches the other app.
 enum LaunchMode: String, CaseIterable, Codable {
     /// A button that asks iOS to open the link. The default: in testing it
     /// opened the other app with no stop in Minimal Home. Needs iOS 18; on
-    /// earlier versions the widget falls back to `relay`.
+    /// earlier versions the widget uses `relay`.
     case intent
-    /// A plain link straight to the other app.
-    case direct
-    /// Through Minimal Home, which then opens the other app. Always works.
+    /// Through Minimal Home, which then opens the other app. Always works,
+    /// and can say so when the app cannot be opened.
     case relay
 
     var label: String {
         switch self {
-        case .intent: "Directly (button)"
-        case .direct: "Directly (link)"
+        case .intent: "Directly"
         case .relay: "Through Minimal Home"
         }
     }

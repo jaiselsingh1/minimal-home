@@ -3,6 +3,8 @@ import Foundation
 enum VaultError: Error, Equatable {
     case notConnected
     case accessDenied
+    /// The note exists in iCloud but is not on this device yet.
+    case notDownloaded
     case io(String)
 }
 
@@ -38,47 +40,34 @@ enum VaultAccess {
         }
     }
 
+    /// Obsidian keeps its settings in a `.obsidian` folder at the top of every vault.
+    static func looksLikeVault(_ folder: URL) -> Bool {
+        let scoped = folder.startAccessingSecurityScopedResource()
+        defer { if scoped { folder.stopAccessingSecurityScopedResource() } }
+        var isDirectory: ObjCBool = false
+        return FileManager.default.fileExists(atPath: folder.appending(path: ".obsidian").path, isDirectory: &isDirectory)
+            && isDirectory.boolValue
+    }
+
     static func disconnect() {
         SharedContainer.defaults.removeObject(forKey: bookmarkKey)
         SharedContainer.defaults.removeObject(forKey: nameKey)
     }
 
-    /// The note's text. Creates an empty note when it does not exist yet.
+    /// The note's text; empty when there is no note yet. Never creates one.
     static func readNote() throws -> String {
-        try withNote { url in
-            if !FileManager.default.fileExists(atPath: url.path) {
-                try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
-                try Data().write(to: url)
-                return ""
-            }
-            var result: Result<String, Error> = .failure(VaultError.accessDenied)
-            var coordinationError: NSError?
-            NSFileCoordinator().coordinate(readingItemAt: url, options: [], error: &coordinationError) { actual in
-                result = Result { String(decoding: try Data(contentsOf: actual), as: UTF8.self) }
-            }
-            if let coordinationError { throw coordinationError }
-            return try result.get()
-        }
+        try withNote { try NoteFile.read($0) ?? "" }
     }
 
-    static func writeNote(_ text: String) throws {
-        try withNote { url in
-            var result: Result<Void, Error> = .failure(VaultError.accessDenied)
-            var coordinationError: NSError?
-            NSFileCoordinator().coordinate(writingItemAt: url, options: [], error: &coordinationError) { actual in
-                result = Result {
-                    let data = Data(text.utf8)
-                    do {
-                        try data.write(to: actual, options: .atomic)
-                    } catch {
-                        // Some file providers refuse the temporary file an atomic write needs.
-                        try data.write(to: actual)
-                    }
-                }
-            }
-            if let coordinationError { throw coordinationError }
-            try result.get()
-        }
+    /// Changes the note in one read-and-write step. See `NoteFile.update`.
+    static func updateNote(_ transform: (String) -> String?) throws {
+        try withNote { _ = try NoteFile.update($0, transform) }
+    }
+
+    /// Makes an empty note when there is none. Only the app does this, when
+    /// the user picks a vault or a note path.
+    static func createNoteIfMissing() throws {
+        try withNote { _ = try NoteFile.update($0) { $0 } }
     }
 
     private static func withNote<T>(_ body: (URL) throws -> T) throws -> T {
@@ -93,6 +82,10 @@ enum VaultAccess {
             SharedContainer.defaults.set(fresh, forKey: bookmarkKey)
         }
         guard FileManager.default.fileExists(atPath: folder.path) else { throw VaultError.accessDenied }
+        // Obsidian links use the folder's name, which the user may have changed.
+        if SharedContainer.defaults.string(forKey: nameKey) != folder.lastPathComponent {
+            SharedContainer.defaults.set(folder.lastPathComponent, forKey: nameKey)
+        }
         let note = notePath.split(separator: "/").reduce(folder) { $0.appending(path: String($1)) }
         do {
             return try body(note)
