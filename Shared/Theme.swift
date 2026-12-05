@@ -25,6 +25,12 @@ enum Theme {
         background: Color(hex: 0xFFFCF0), text: Color(hex: 0x100F0F), muted: Color(hex: 0x6F6E69),
         faint: Color(hex: 0xB7B5AC), hairline: Color(hex: 0xE6E4D9))
 
+    /// For home screen styles where iOS recolours widgets (tinted, clear):
+    /// colour is ignored there, so hierarchy is carried by opacity instead.
+    static let monochrome = Palette(
+        background: .clear, text: .white, muted: .white.opacity(0.6),
+        faint: .white.opacity(0.4), hairline: .white.opacity(0.2))
+
     static func palette(_ choice: ThemeChoice, scheme: ColorScheme) -> Palette {
         switch choice {
         case .system: scheme == .dark ? dark : light

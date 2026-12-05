@@ -2,7 +2,7 @@ import SwiftUI
 import WidgetKit
 
 struct HomeEntry: TimelineEntry {
-    let date: Date
+    var date: Date
     var apps: [AppEntry]
     var mode: LaunchMode
     var theme: ThemeChoice
@@ -25,34 +25,32 @@ struct HomeProvider: TimelineProvider {
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<HomeEntry>) -> Void) {
-        // One entry now, then one at each of the next few midnights so the date line turns over.
-        let calendar = Calendar.current
         let now = Date()
-        var entries = [HomeEntry.current(at: now)]
-        var day = calendar.startOfDay(for: now)
-        for _ in 0..<3 {
-            guard let next = calendar.date(byAdding: .day, value: 1, to: day) else { break }
-            entries.append(.current(at: next))
-            day = next
+        // Read the app list and settings once, not once per minute.
+        let base = HomeEntry.current(at: now)
+        let entries = ClockTimeline.minutes(from: now).map { date -> HomeEntry in
+            var entry = base
+            entry.date = date
+            return entry
         }
-        completion(Timeline(entries: entries, policy: .atEnd))
+        completion(Timeline(entries: entries, policy: .after(ClockTimeline.reloadDate(from: now))))
     }
 }
 
 struct HomeWidgetView: View {
     let entry: HomeEntry
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.widgetRenderingMode) private var renderingMode
 
-    private var palette: Palette { Theme.palette(entry.theme, scheme: scheme) }
+    private var palette: Palette { Theme.widgetPalette(entry.theme, scheme: scheme, mode: renderingMode) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(entry.date, format: .dateTime.weekday(.abbreviated).day().month(.abbreviated))
                 .font(Theme.small)
                 .foregroundStyle(palette.muted)
-            clock
+            Text(entry.date, style: .time)
                 .font(Theme.time)
-                .tracking(-0.5)
                 .monospacedDigit()
                 .foregroundStyle(palette.text)
                 .padding(.bottom, 12)
@@ -77,17 +75,6 @@ struct HomeWidgetView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .themedWidgetBackground(palette)
-    }
-
-    /// A clock that keeps itself current. Widgets cannot run code every
-    /// minute, so this counts hours and minutes since midnight.
-    @ViewBuilder private var clock: some View {
-        if #available(iOS 18.0, *) {
-            let midnight = Calendar.current.startOfDay(for: entry.date)
-            Text(.currentDate, format: .stopwatch(startingAt: midnight, showsHours: true, maxFieldCount: 2, maxPrecision: .seconds(60)))
-        } else {
-            Text(entry.date, style: .time)
-        }
     }
 }
 

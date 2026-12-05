@@ -24,7 +24,9 @@ enum SharedContainer {
 
 /// How tapping an app name on the widget reaches the other app.
 enum LaunchMode: String, CaseIterable, Codable {
-    /// A button that asks iOS to open the link (iOS 18 and later).
+    /// A button that asks iOS to open the link. The default: in testing it
+    /// opened the other app with no stop in Minimal Home. Needs iOS 18; on
+    /// earlier versions the widget falls back to `relay`.
     case intent
     /// A plain link straight to the other app.
     case direct
@@ -47,7 +49,7 @@ enum Settings {
     }
 
     static var launchMode: LaunchMode {
-        get { SharedContainer.defaults.string(forKey: "launchMode").flatMap(LaunchMode.init) ?? .relay }
+        get { SharedContainer.defaults.string(forKey: "launchMode").flatMap(LaunchMode.init) ?? .intent }
         set { SharedContainer.defaults.set(newValue.rawValue, forKey: "launchMode") }
     }
 }

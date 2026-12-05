@@ -58,7 +58,7 @@ struct AppsScreen: View {
                             model.launchMode = mode
                         }
                     }
-                    Explanation("“Through Minimal Home” always works but shows this app for a moment. Try the direct options on your phone; if tapping a name does nothing, switch back.")
+                    Explanation("The direct options open the app straight away. If tapping a name on the widget does nothing on your phone, choose “Through Minimal Home”: it always works, but shows this app for a moment first.")
                         .padding(.top, 8)
                 }
                 .padding(.top, 24)

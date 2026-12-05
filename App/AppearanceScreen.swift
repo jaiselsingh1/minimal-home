@@ -69,7 +69,7 @@ struct SetupScreen: View {
         ("Save the wallpaper", "Under Appearance, save the wallpaper that matches your theme, then set it in Settings › Wallpaper for the Home Screen."),
         ("Clear a page", "Touch and hold the home screen, then drag every icon off one page. Removed apps stay in the App Library."),
         ("Add the widgets", "While the icons jiggle, tap Edit › Add Widget, search for Minimal Home, and add Home (large) and To-do (medium)."),
-        ("Keep widgets in full colour", "If the widgets look tinted or glassy, touch and hold the home screen, tap Edit › Customize and choose the default look."),
+        ("Tidy the look", "Touch and hold the home screen, tap Edit › Customize. Choose Large to hide the label under each widget. If the widgets look greyer than the wallpaper, try Clear: iOS then draws them as glass over your plain wallpaper."),
         ("Hide the other pages", "Touch and hold the home screen, tap the dots above the dock, and untick the pages you don't want."),
     ]
 

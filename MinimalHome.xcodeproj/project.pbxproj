@@ -7,14 +7,17 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1495AA6A729CC5C5CB77DD9B /* ClockTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 043B9AEDC6CCAB84784B1EA9 /* ClockTimeline.swift */; };
 		1E2989F500EB8315620A2985 /* TodoSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 492FF1F2CA024F2A6395512B /* TodoSnapshot.swift */; };
 		1F5CE35DF4734DDEF481FED4 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C9F16848983C206553D52DD /* Theme.swift */; };
 		215F06E7BCA3DF785C11B7BC /* TodoParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D9227A7FB2B0EC5891E5AE6 /* TodoParserTests.swift */; };
 		21C63E86DF6AC9F8BAF9A9AF /* LaunchURL.swift in Sources */ = {isa = PBXBuildFile; fileRef = F43BB14B58CB5C7333118EE1 /* LaunchURL.swift */; };
 		239BFA7AA735E8C5AB18DD94 /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9200A9CB23E9DCE9D9FE124 /* Intents.swift */; };
+		2CA7C2C1AFB689362584DFCB /* ClockTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 043B9AEDC6CCAB84784B1EA9 /* ClockTimeline.swift */; };
 		30F9BE5F3584D2DAB75B3E7E /* TodoParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A28C42EEF73AA6F50D9DF20 /* TodoParser.swift */; };
 		3526FD26635DEA29E356A4D2 /* VaultAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0363492579E67B4523455A14 /* VaultAccess.swift */; };
 		36B0CADE885361F47DE6B858 /* LaunchURL.swift in Sources */ = {isa = PBXBuildFile; fileRef = F43BB14B58CB5C7333118EE1 /* LaunchURL.swift */; };
+		36F2D11AC8A0B99ADDE94C53 /* ClockTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 043B9AEDC6CCAB84784B1EA9 /* ClockTimeline.swift */; };
 		3FC902DE2D80103FA8369CAE /* AppEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 521AAD1D75615AC6A43C1CE4 /* AppEntry.swift */; };
 		40A1EF5BF30EB23399C269FB /* AppCatalogue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FCAFC8DDC8BA7955A046925 /* AppCatalogue.swift */; };
 		4222430C9CCE999E6C1CAD53 /* TodoSettingsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30FD49B6FA2320E27BB25A9A /* TodoSettingsScreen.swift */; };
@@ -27,11 +30,13 @@
 		5D5B57B13E2174ABF62BBF0A /* SharedContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7463888A859303930D53D49D /* SharedContainer.swift */; };
 		5F5FEF821E9D9FFD9469126C /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9200A9CB23E9DCE9D9FE124 /* Intents.swift */; };
 		61C656C15D8AD24BA48C1BB4 /* OpenLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9522C31F79A182C61A192563 /* OpenLink.swift */; };
+		680E61C00BB9696B56A6C919 /* ClockTimelineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E1DE1333B103C412D6904D5 /* ClockTimelineTests.swift */; };
 		69AEFF96721F01C28410A9BA /* AppCatalogue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FCAFC8DDC8BA7955A046925 /* AppCatalogue.swift */; };
 		6CC8D0E23C127B21BE95C03F /* TodoParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A28C42EEF73AA6F50D9DF20 /* TodoParser.swift */; };
 		6FB4EEAF206489C0C3709BB1 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C9F16848983C206553D52DD /* Theme.swift */; };
 		7E496B0B9F740D5DEF31C0C2 /* AppearanceScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 652F2FE2A05455D3F925573E /* AppearanceScreen.swift */; };
 		7ECF33A8B77F145D0F9B717B /* AppEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 521AAD1D75615AC6A43C1CE4 /* AppEntry.swift */; };
+		8710973D4B9868D953B8EFF6 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1C31DF102FF4D871C3F7F3FE /* Assets.xcassets */; };
 		A21B5B751947D132D62F5C6E /* SharedContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7463888A859303930D53D49D /* SharedContainer.swift */; };
 		AA46224EBB7251C092BBC23A /* HomeWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FF25E93FDD1164ABF00966A /* HomeWidget.swift */; };
 		AC9BAFFD642152A287D74913 /* AddAppScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D3199C5F48A064C7BEE31EE /* AddAppScreen.swift */; };
@@ -77,12 +82,14 @@
 
 /* Begin PBXFileReference section */
 		0363492579E67B4523455A14 /* VaultAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VaultAccess.swift; sourceTree = "<group>"; };
+		043B9AEDC6CCAB84784B1EA9 /* ClockTimeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockTimeline.swift; sourceTree = "<group>"; };
 		04CC407EF15A53B2A0EC4379 /* TodoWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoWidget.swift; sourceTree = "<group>"; };
 		0EEEFAD7B1910023E4B2F2F7 /* LaunchURLTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchURLTests.swift; sourceTree = "<group>"; };
 		13B64A0A993FEB2D51A4B5BE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		1721A4A95D60E8C079D71B57 /* MinimalHomeTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = MinimalHomeTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		177817BD2A699E83C4EA019A /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		17B9A571E1F21C9B043BEA66 /* MinimalHome.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MinimalHome.entitlements; sourceTree = "<group>"; };
+		1C31DF102FF4D871C3F7F3FE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1D3199C5F48A064C7BEE31EE /* AddAppScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddAppScreen.swift; sourceTree = "<group>"; };
 		30FD49B6FA2320E27BB25A9A /* TodoSettingsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoSettingsScreen.swift; sourceTree = "<group>"; };
 		3C9F16848983C206553D52DD /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
@@ -98,6 +105,7 @@
 		80B819B2E2572738965D8489 /* MinimalHomeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MinimalHomeApp.swift; sourceTree = "<group>"; };
 		8310A5C86372725B44284592 /* MinimalHome.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MinimalHome.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8D9227A7FB2B0EC5891E5AE6 /* TodoParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoParserTests.swift; sourceTree = "<group>"; };
+		8E1DE1333B103C412D6904D5 /* ClockTimelineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockTimelineTests.swift; sourceTree = "<group>"; };
 		9522C31F79A182C61A192563 /* OpenLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenLink.swift; sourceTree = "<group>"; };
 		982BC54E80AF4023A37A8205 /* WidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetsBundle.swift; sourceTree = "<group>"; };
 		9A28C42EEF73AA6F50D9DF20 /* TodoParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoParser.swift; sourceTree = "<group>"; };
@@ -113,6 +121,7 @@
 			isa = PBXGroup;
 			children = (
 				4E130EA706E92764DA25809F /* AppListStoreTests.swift */,
+				8E1DE1333B103C412D6904D5 /* ClockTimelineTests.swift */,
 				0EEEFAD7B1910023E4B2F2F7 /* LaunchURLTests.swift */,
 				8D9227A7FB2B0EC5891E5AE6 /* TodoParserTests.swift */,
 			);
@@ -139,6 +148,7 @@
 				652F2FE2A05455D3F925573E /* AppearanceScreen.swift */,
 				177817BD2A699E83C4EA019A /* AppModel.swift */,
 				F4691811C9BA8EEA01049750 /* AppsScreen.swift */,
+				1C31DF102FF4D871C3F7F3FE /* Assets.xcassets */,
 				13B64A0A993FEB2D51A4B5BE /* Info.plist */,
 				17B9A571E1F21C9B043BEA66 /* MinimalHome.entitlements */,
 				80B819B2E2572738965D8489 /* MinimalHomeApp.swift */,
@@ -164,6 +174,7 @@
 			children = (
 				5FCAFC8DDC8BA7955A046925 /* AppCatalogue.swift */,
 				521AAD1D75615AC6A43C1CE4 /* AppEntry.swift */,
+				043B9AEDC6CCAB84784B1EA9 /* ClockTimeline.swift */,
 				C9200A9CB23E9DCE9D9FE124 /* Intents.swift */,
 				F43BB14B58CB5C7333118EE1 /* LaunchURL.swift */,
 				7463888A859303930D53D49D /* SharedContainer.swift */,
@@ -193,6 +204,7 @@
 			buildConfigurationList = F14F11A654F13151C32BE231 /* Build configuration list for PBXNativeTarget "MinimalHome" */;
 			buildPhases = (
 				7F9F54280953088D79B61705 /* Sources */,
+				EE056CFD4DBBD2A4E6E8740D /* Resources */,
 				C9561C4BC0E5DEB5FC30EE4E /* Embed Foundation Extensions */,
 			);
 			buildRules = (
@@ -282,6 +294,17 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		EE056CFD4DBBD2A4E6E8740D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8710973D4B9868D953B8EFF6 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		7F9F54280953088D79B61705 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -293,6 +316,7 @@
 				F027B519CD3BB95773E9CE30 /* AppModel.swift in Sources */,
 				7E496B0B9F740D5DEF31C0C2 /* AppearanceScreen.swift in Sources */,
 				E61BE02B8C699F0A0BA8F982 /* AppsScreen.swift in Sources */,
+				2CA7C2C1AFB689362584DFCB /* ClockTimeline.swift in Sources */,
 				239BFA7AA735E8C5AB18DD94 /* Intents.swift in Sources */,
 				B8D8DD927D3B7C36DDAEFBF4 /* LaunchURL.swift in Sources */,
 				BD3C53B3D82331ED2F7DA62B /* MinimalHomeApp.swift in Sources */,
@@ -312,6 +336,7 @@
 			files = (
 				B064CFB7F3FCB498F6146214 /* AppCatalogue.swift in Sources */,
 				7ECF33A8B77F145D0F9B717B /* AppEntry.swift in Sources */,
+				1495AA6A729CC5C5CB77DD9B /* ClockTimeline.swift in Sources */,
 				AA46224EBB7251C092BBC23A /* HomeWidget.swift in Sources */,
 				D86E6073310BECC07736B424 /* Intents.swift in Sources */,
 				21C63E86DF6AC9F8BAF9A9AF /* LaunchURL.swift in Sources */,
@@ -333,6 +358,8 @@
 				69AEFF96721F01C28410A9BA /* AppCatalogue.swift in Sources */,
 				3FC902DE2D80103FA8369CAE /* AppEntry.swift in Sources */,
 				E29750B91467D804FB6A64DF /* AppListStoreTests.swift in Sources */,
+				36F2D11AC8A0B99ADDE94C53 /* ClockTimeline.swift in Sources */,
+				680E61C00BB9696B56A6C919 /* ClockTimelineTests.swift in Sources */,
 				5F5FEF821E9D9FFD9469126C /* Intents.swift in Sources */,
 				36B0CADE885361F47DE6B858 /* LaunchURL.swift in Sources */,
 				E33DA1535EC773C6A457CCBE /* LaunchURLTests.swift in Sources */,

@@ -26,3 +26,10 @@ extension View {
         containerBackground(for: .widget) { palette.background }
     }
 }
+
+extension Theme {
+    /// The palette a widget should draw with in the current home screen style.
+    static func widgetPalette(_ choice: ThemeChoice, scheme: ColorScheme, mode: WidgetRenderingMode) -> Palette {
+        mode == .fullColor ? palette(choice, scheme: scheme) : monochrome
+    }
+}

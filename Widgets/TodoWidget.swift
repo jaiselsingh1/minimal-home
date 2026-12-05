@@ -39,8 +39,9 @@ struct TodoProvider: TimelineProvider {
 struct TodoWidgetView: View {
     let entry: TodoEntry
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.widgetRenderingMode) private var renderingMode
 
-    private var palette: Palette { Theme.palette(entry.theme, scheme: scheme) }
+    private var palette: Palette { Theme.widgetPalette(entry.theme, scheme: scheme, mode: renderingMode) }
     private var items: [TodoItem] { entry.snapshot.items }
     private var hidden: Int { max(0, items.count - TodoSnapshot.widgetLimit) }
 
