@@ -23,6 +23,10 @@ the page behind the widgets is one flat colour.)
 
 You need a Mac with Xcode, a cable, and an Apple ID. No paid developer account.
 
+0. **If you got this from someone else:** download or clone it, then in
+   Terminal, from the project folder, run `./setup.sh com.yourname.minimalhome`
+   (any name of your own in that shape). Apple needs every app to have its own
+   identifier, and the one in here belongs to the author.
 1. Open `MinimalHome.xcodeproj` in Xcode.
 2. Xcode > Settings > Accounts: add your Apple ID if it is not there.
 3. Click the blue **MinimalHome** project at the top of the left sidebar. For
@@ -96,6 +100,15 @@ chosen by hand.
   with a free Apple ID: shared data between app and widgets (App Groups),
   writing to a real Obsidian vault folder, and opening apps straight from the
   widget.
+
+## Credits
+
+The colours are [Flexoki](https://stephango.com/flexoki) by Steph Ango (MIT
+licence). The plain, text-first look is inspired by his site.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
 
 ## For changing the code
 
