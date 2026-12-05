@@ -40,6 +40,41 @@ final class ThemeTests: XCTestCase {
         UIColor(Color(hex: 0x100F0F)).getRed(&r, green: &g, blue: &b, alpha: &a)
         XCTAssertEqual([r, g, b].map { Int(($0 * 255).rounded()) }, [16, 15, 15])
     }
+
+    func testSheenCompensationShowsTheTargetColour() {
+        // What reaches the screen is the drawn colour with white laid over it at the sheen's opacity.
+        for t in [0.0, 0.25, 0.5, 0.75, 1.0] {
+            let sheen = WidgetSheen.opacity(at: t)
+            for target in [40.0 / 255, 39.0 / 255, 38.0 / 255] {
+                let drawn = WidgetSheen.compensated(target, at: t)
+                XCTAssertEqual(drawn * (1 - sheen) + sheen, target, accuracy: 0.0005)
+            }
+        }
+    }
+
+    func testSheenIsStrongestAtTheTop() {
+        XCTAssertGreaterThan(WidgetSheen.opacity(at: 0), WidgetSheen.opacity(at: 1))
+        XCTAssertLessThan(WidgetSheen.compensated(0.15, at: 0), WidgetSheen.compensated(0.15, at: 1))
+    }
+
+    func testSheenCompensationStopsAtBlack() {
+        XCTAssertEqual(WidgetSheen.compensated(0.05, at: 0), 0)
+    }
+
+    func testDarkWidgetColourCanBeReachedUnderTheSheen() {
+        // Every channel of the colour dark widgets show as must be brighter than the sheen alone.
+        let channels = [16, 8, 0].map { Double((Theme.darkWidgetColour >> $0) & 0xFF) / 255 }
+        for channel in channels {
+            XCTAssertGreaterThan(WidgetSheen.compensated(channel, at: 0), 0)
+        }
+        XCTAssertEqual(WidgetSheen.stops(showing: Theme.darkWidgetColour).count, 9)
+    }
+
+    func testDarkWidgetHairlineStaysVisible() {
+        XCTAssertEqual(Theme.darkWidget.background, Color(hex: Theme.darkWidgetColour))
+        XCTAssertNotEqual(Theme.darkWidget.hairline, Theme.darkWidget.background)
+        XCTAssertEqual(Theme.darkWidget.text, Theme.dark.text)
+    }
 }
 
 final class TodoSnapshotTests: XCTestCase {

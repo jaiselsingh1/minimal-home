@@ -17,7 +17,7 @@ struct AppearanceScreen: View {
             SectionLabel("Wallpaper")
             Explanation("Widgets can't be see-through. A plain wallpaper in exactly the same colour makes them disappear into the page.")
             HStack(spacing: 24) {
-                TextAction(title: "Save dark") { save(Theme.dark, name: "Dark") }
+                TextAction(title: "Save dark") { save(Theme.darkWidget, name: "Dark") }
                 TextAction(title: "Save light") { save(Theme.light, name: "Light") }
             }
             .padding(.top, 6)
