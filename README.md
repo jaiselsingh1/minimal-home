@@ -38,9 +38,9 @@ You need a Mac with Xcode, a cable, and an Apple ID. No paid developer account.
 ### Then, in the app
 
 1. **Apps:** add the apps you want, drag to order. The first six show.
-2. **To-do:** tap **Choose vault folder** and pick your vault's folder
-   (On My iPhone > Obsidian > *vault name*, or iCloud Drive > Obsidian >
-   *vault name*). The note defaults to `To-do.md` and is created if missing.
+2. **To-do:** tap **Choose vault folder** and pick your vault's folder. With
+   Obsidian Sync that is On My iPhone > Obsidian > *vault name* (pick the
+   vault itself, not the Obsidian folder above it). The note defaults to `To-do.md` and is created if missing.
 3. **Appearance:** pick a theme and save the matching wallpaper, then set it
    as your Home Screen wallpaper in Settings.
 4. **Setting up your home screen** walks through adding the two widgets and
@@ -80,6 +80,9 @@ chosen by hand.
   **Clear**, and choose **Large** icons to hide the labels under widgets.
 - **The to-do box is a little behind.** It updates at once when you tick, add,
   or open the app, and otherwise only now and then (iOS decides how often).
+- **A to-do from another device is missing, or a tick has not reached your
+  other devices.** Obsidian Sync on iPhone only runs while Obsidian is open.
+  Open Obsidian for a moment and it catches up in both directions.
 
 ## Limits
 
